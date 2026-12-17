@@ -1161,11 +1161,20 @@ export interface components {
             body: string;
             /** @description Required on `email`, prohibited everywhere else. */
             subject?: string;
-            /** @description WhatsApp only. */
+            /**
+             * @description WhatsApp only. Cannot be combined with `media`: a template carries its
+             *     media in `template_parameters.header`.
+             */
             template_id?: string;
-            /** @description WhatsApp only. */
+            /**
+             * @description WhatsApp only. A template whose header is an image, video or document
+             *     takes it here, as `header: {"type": "image", "link": "https://…"}`.
+             */
             template_parameters?: Record<string, never>;
-            /** @description WhatsApp only. One attachment, fetched from a URL you host. */
+            /**
+             * @description WhatsApp only. One attachment, fetched from a URL you host. Refused
+             *     together with `template_id`.
+             */
             media?: {
                 /** Format: uri */
                 url: string;
@@ -1325,6 +1334,7 @@ export interface components {
                 };
                 /** @description Email only. Same rules as `transactional` on `POST /messages`. */
                 transactional?: boolean;
+                /** @description WhatsApp only. Same rules as `media` on `POST /messages`. */
                 media?: {
                     /** Format: uri */
                     url: string;
