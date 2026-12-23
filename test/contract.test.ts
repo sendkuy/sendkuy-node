@@ -79,7 +79,7 @@ describe('every operation in the spec', () => {
       const request = requests[0]!;
 
       expect(request.method).toBe(verb);
-      expect(request.url.pathname).toBe(`/api/v1${path.replaceAll('{id}', 'obj_123')}`);
+      expect(request.url.pathname).toBe(`/v1${path.replaceAll('{id}', 'obj_123')}`);
 
       if (withBody) {
         expect(JSON.parse(request.body!)).toEqual(PROBE);

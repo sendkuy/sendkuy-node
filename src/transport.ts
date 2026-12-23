@@ -23,7 +23,7 @@ export interface SendInit {
   body?: unknown;
 }
 
-export const DEFAULT_BASE_URL = 'https://app.sendkuy.com/api/v1';
+export const DEFAULT_BASE_URL = 'https://api.sendkuy.com/v1';
 
 const WRITES = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const MAX_RETRY_AFTER = 60;

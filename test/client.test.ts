@@ -78,6 +78,6 @@ describe('SendKuy', () => {
 
     await new SendKuy('sk_test_123', { fetch }).messages.get('msg_1/../account\n');
 
-    expect(requests[0]!.url.pathname).toBe('/api/v1/messages/msg_1%2F..%2Faccount%0A');
+    expect(requests[0]!.url.pathname).toBe('/v1/messages/msg_1%2F..%2Faccount%0A');
   });
 });
